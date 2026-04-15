@@ -1,0 +1,225 @@
+/* ── Float widget ─────────────────────────────────────────────────────────── */
+#ytdlp-float {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  z-index: 2147483647;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.6);
+  min-width: 190px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #e6edf3;
+  user-select: none;
+}
+
+.ytf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #161b22;
+  border-radius: 10px 10px 0 0;
+  cursor: move;
+  border-bottom: 1px solid #30363d;
+}
+
+.ytf-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  color: #58a6ff;
+}
+
+.ytf-close {
+  background: none;
+  border: none;
+  color: #6e7681;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+.ytf-close:hover { color: #e6edf3; background: #30363d; }
+
+.ytf-status {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #8b949e;
+  border-bottom: 1px solid #21262d;
+}
+.ytf-status span {
+  color: #58a6ff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ytf-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+.ytf-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: filter .15s, transform .1s;
+  text-align: left;
+}
+.ytf-btn:active { transform: scale(.97); }
+
+.ytf-start { background: #238636; color: #fff; }
+.ytf-start:hover { filter: brightness(1.15); }
+
+.ytf-stop  { background: #b91c1c; color: #fff; }
+.ytf-stop:hover  { filter: brightness(1.15); }
+
+.ytf-opts  { background: #1d4ed8; color: #fff; }
+.ytf-opts:hover  { filter: brightness(1.15); }
+
+/* ── Toast ────────────────────────────────────────────────────────────────── */
+.ytdlp-toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+  white-space: nowrap;
+}
+.ytdlp-toast-info    { background: #30363d; color: #e6edf3; opacity: 1; }
+.ytdlp-toast-success { background: #238636; color: #fff;     opacity: 1; }
+.ytdlp-toast-error   { background: #b91c1c; color: #fff;     opacity: 1; }
+.ytdlp-toast-warn    { background: #9a6700; color: #fff;     opacity: 1; }
+
+/* ── Options dialog ───────────────────────────────────────────────────────── */
+#ytdlp-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.ytd-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+}
+
+.ytd-box {
+  position: relative;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  width: 380px;
+  max-width: 92vw;
+  box-shadow: 0 12px 40px rgba(0,0,0,.7);
+  color: #e6edf3;
+}
+
+.ytd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid #30363d;
+}
+
+.ytd-close {
+  background: none;
+  border: none;
+  color: #6e7681;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+.ytd-close:hover { color: #e6edf3; background: #30363d; }
+
+.ytd-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ytd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ytd-row label {
+  font-size: 12px;
+  color: #8b949e;
+  min-width: 110px;
+}
+
+.ytd-range {
+  color: #58a6ff;
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ytd-row select,
+.ytd-row input {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  padding: 5px 8px;
+  font-size: 12px;
+  flex: 1;
+  font-family: inherit;
+}
+.ytd-row input:focus,
+.ytd-row select:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+
+.ytd-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid #30363d;
+}
+
+.ytd-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: filter .15s;
+}
+.ytd-btn:hover { filter: brightness(1.15); }
+
+.ytd-cancel  { background: #21262d; color: #8b949e; }
+.ytd-confirm { background: #b91c1c; color: #fff; }

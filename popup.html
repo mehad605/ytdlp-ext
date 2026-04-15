@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT-DLP Clip Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="popup">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="header-icon">⬇</span>
+    <span class="header-title">YT-DLP Clip Helper</span>
+  </div>
+
+  <!-- Not on YouTube notice -->
+  <div id="not-yt" class="notice hidden">
+    Open a YouTube video to use this extension.
+  </div>
+
+  <!-- Main panel (shown on YouTube) -->
+  <div id="yt-panel" class="hidden">
+
+    <!-- Actions -->
+    <div class="section">
+      <div class="action-row">
+        <button class="action-btn btn-start" id="btn-start">▶ Start</button>
+        <div class="shortcut-group">
+          <code id="sc-start" class="sc-badge">Alt+B</code>
+          <button class="pencil" data-sc="start" title="Rebind">✏</button>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="action-btn btn-stop" id="btn-stop">⬛ Stop &amp; Save</button>
+        <div class="shortcut-group">
+          <code id="sc-stop" class="sc-badge">Alt+M</code>
+          <button class="pencil" data-sc="stopSave" title="Rebind">✏</button>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="action-btn btn-opts" id="btn-opts">⚙ Stop &amp; Save with Options</button>
+        <div class="shortcut-group">
+          <code id="sc-opts" class="sc-badge">Ctrl+Alt+M</code>
+          <button class="pencil" data-sc="stopSaveOptions" title="Rebind">✏</button>
+        </div>
+      </div>
+      <div class="float-row">
+        <button class="float-btn" id="btn-float">📌 Toggle Float Widget</button>
+      </div>
+    </div>
+
+    <!-- Save location -->
+    <div class="section">
+      <div class="section-label">Save Location</div>
+      <div class="loc-row">
+        <input type="text" id="save-location" placeholder="~/Downloads/Videos" />
+      </div>
+    </div>
+
+    <!-- Default quality settings -->
+    <div class="section">
+      <div class="section-label">Default Settings</div>
+      <div class="settings-grid">
+        <div class="sg-row">
+          <label>Video Quality</label>
+          <select id="video-quality">
+            <option value="best">Best</option>
+            <option value="2160">2160p (4K)</option>
+            <option value="1440">1440p</option>
+            <option value="1080">1080p</option>
+            <option value="720" selected>720p</option>
+            <option value="480">480p</option>
+            <option value="360">360p</option>
+          </select>
+        </div>
+        <div class="sg-row">
+          <label>Audio Quality</label>
+          <select id="audio-quality">
+            <option value="best" selected>Best</option>
+            <option value="320">320k</option>
+            <option value="256">256k</option>
+            <option value="192">192k</option>
+            <option value="128">128k</option>
+            <option value="96">96k</option>
+          </select>
+        </div>
+        <div class="sg-row">
+          <label>FPS</label>
+          <select id="fps">
+            <option value="best" selected>Best</option>
+            <option value="60">60 fps</option>
+            <option value="30">30 fps</option>
+            <option value="24">24 fps</option>
+          </select>
+        </div>
+        <div class="sg-row">
+          <label>Format</label>
+          <select id="format">
+            <option value="mp4" selected>MP4</option>
+            <option value="mkv">MKV</option>
+            <option value="webm">WebM</option>
+            <option value="mp3">MP3 (audio only)</option>
+            <option value="aac">AAC (audio only)</option>
+          </select>
+        </div>
+      </div>
+      <button class="save-btn" id="save-btn">Save Settings</button>
+    </div>
+
+    <!-- Last generated command -->
+    <div class="section" id="cmd-section" style="display:none">
+      <div class="section-label">Last Command</div>
+      <div class="cmd-box">
+        <code id="cmd-text"></code>
+        <button class="copy-btn" id="copy-btn" title="Copy">⧉ Copy</button>
+      </div>
+    </div>
+
+  </div><!-- #yt-panel -->
+
+</div><!-- .popup -->
+
+<!-- Rebind overlay -->
+<div id="rebind-overlay" class="rebind-overlay hidden">
+  <div class="rebind-box">
+    <div class="rebind-title">Rebind Shortcut</div>
+    <div class="rebind-hint">Press the key combination you want</div>
+    <div class="rebind-display" id="rebind-display">waiting…</div>
+    <div class="rebind-actions">
+      <button id="rebind-cancel" class="rb-btn rb-cancel">Cancel</button>
+      <button id="rebind-confirm" class="rb-btn rb-confirm" disabled>Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
